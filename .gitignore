@@ -1,0 +1,7 @@
+# Only the config and the helper's source are tracked
+*
+!.gitignore
+!README.md
+!config.yaml
+!bin/
+!bin/glaze-focus.c
