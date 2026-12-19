@@ -5,3 +5,4 @@
 !config.yaml
 !bin/
 !bin/glaze-focus.c
+!bin/glaze-place.c

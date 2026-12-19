@@ -7,7 +7,7 @@ general:
     - 'shell-exec explorer.exe shell:AppsFolder\com.discord.libdiscord'
     - 'shell-exec explorer.exe shell:AppsFolder\Claude_pzs8sxrjxfjjc!Claude'
     - 'shell-exec explorer.exe shell:AppsFolder\OpenAI.Codex_2p2nqsd0c76g0!App'
-    - 'shell-exec explorer.exe shell:AppsFolder\F0DC299D809B9700'
+    - 'shell-exec C:\Users\Cheny\.glzr\glazewm\bin\glaze-place.exe zen 2,4 explorer.exe shell:AppsFolder\F0DC299D809B9700' # one Zen window on 2, one on 4
     - 'shell-exec explorer.exe shell:AppsFolder\Koimsurai.Arke'
 
   # Commands to run just before the WM is shutdown.
@@ -148,22 +148,23 @@ workspaces:
     bind_to_monitor: 2
 
 window_rules:
-  # Home workspaces: these apps always open on their own workspace (left monitor)
+  # Home workspaces: these apps always open on their own workspace
+  # (1-3 left monitor, 4-6 middle, 7-9 right). Zen has no rule: startup puts one window on 2 and one on 4.
   - commands: ['move --workspace 1']
     match:
       - window_process: { equals: 'Discord' }
-  - commands: ['move --workspace 2']
+  - commands: ['move --workspace 8']
     match:
       - window_process: { equals: 'claude' }
-  - commands: ['move --workspace 3']
+  - commands: ['move --workspace 9']
     match:
       - window_process: { equals: 'ChatGPT' }
-  - commands: ['move --workspace 4']
-    match:
-      - window_process: { equals: 'zen' }
-  - commands: ['move --workspace 7']
+  - commands: ['move --workspace 3']
     match:
       - window_process: { equals: 'arke' }
+  - commands: ['move --workspace 7']
+    match:
+      - window_process: { equals: 'msedge' }
 
   # Riot Client: always open fullscreen instead of tiled
   - commands: ['set-fullscreen']
@@ -304,16 +305,17 @@ keybindings:
   # Discord Phoenix (home workspace 1): go to its workspace, then focus it or launch it
   - commands: ['focus --workspace 1', 'shell-exec C:\Users\Cheny\.glzr\glazewm\bin\glaze-focus.exe Discord explorer.exe shell:AppsFolder\com.discord.libdiscord']
     bindings: ['alt+d']
-  - commands: ['focus --workspace 4', 'shell-exec explorer.exe shell:AppsFolder\F0DC299D809B9700']
-    bindings: ['alt+z'] # Zen (home workspace 4)
+  # Zen: switch to an open Zen window, otherwise launch it
+  - commands: ['shell-exec C:\Users\Cheny\.glzr\glazewm\bin\glaze-focus.exe zen explorer.exe shell:AppsFolder\F0DC299D809B9700']
+    bindings: ['alt+z']
   # Arke: always open a new window (short 8.3 path: GlazeWM can't run paths with spaces)
-  - commands: ['focus --workspace 7', 'shell-exec C:\PROGRA~1\Arke\arke.exe --new-window']
+  - commands: ['focus --workspace 3', 'shell-exec C:\PROGRA~1\Arke\arke.exe --new-window']
     bindings: ['alt+a']
-  # ChatGPT (home workspace 3): go to its workspace, then focus it or launch it
-  - commands: ['focus --workspace 3', 'shell-exec C:\Users\Cheny\.glzr\glazewm\bin\glaze-focus.exe ChatGPT explorer.exe shell:AppsFolder\OpenAI.Codex_2p2nqsd0c76g0!App']
+  # ChatGPT (home workspace 9): go to its workspace, then focus it or launch it
+  - commands: ['focus --workspace 9', 'shell-exec C:\Users\Cheny\.glzr\glazewm\bin\glaze-focus.exe ChatGPT explorer.exe shell:AppsFolder\OpenAI.Codex_2p2nqsd0c76g0!App']
     bindings: ['alt+x']
-  # Claude (home workspace 2): go to its workspace, then focus it or launch it
-  - commands: ['focus --workspace 2', 'shell-exec C:\Users\Cheny\.glzr\glazewm\bin\glaze-focus.exe claude explorer.exe shell:AppsFolder\Claude_pzs8sxrjxfjjc!Claude']
+  # Claude (home workspace 8): go to its workspace, then focus it or launch it
+  - commands: ['focus --workspace 8', 'shell-exec C:\Users\Cheny\.glzr\glazewm\bin\glaze-focus.exe claude explorer.exe shell:AppsFolder\Claude_pzs8sxrjxfjjc!Claude']
     bindings: ['alt+c']
   # Riot Client: switch to it if it's open, otherwise start it (8.3 path and Riot_Client: GlazeWM can't take spaces)
   - commands: ['shell-exec C:\Users\Cheny\.glzr\glazewm\bin\glaze-focus.exe Riot_Client C:\RIOTGA~1\VALORANT\RIOTCL~1\RIOTCL~2.EXE']

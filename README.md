@@ -10,10 +10,11 @@ My [GlazeWM](https://github.com/glzr-io/glazewm) setup for Windows with three mo
 | Key | App | Workspace |
 |---|---|---|
 | Alt+D | Discord Phoenix | 1 |
-| Alt+C | Claude | 2 |
-| Alt+X | ChatGPT | 3 |
-| Alt+Z | Zen | 4 |
-| Alt+A | Arke (new window each time) | 7 |
+| Alt+Z | Zen (one window on 2, one on 4 at startup) | 2, 4 |
+| Alt+A | Arke (new window each time) | 3 |
+| — | Edge | 7 |
+| Alt+C | Claude | 8 |
+| Alt+X | ChatGPT (Codex) | 9 |
 | Alt+N | Neovide | current |
 | Alt+V | Riot Client (fullscreen) | current |
 
@@ -27,10 +28,11 @@ My [GlazeWM](https://github.com/glzr-io/glazewm) setup for Windows with three mo
 ## Install
 
 1. Copy `config.yaml` to `%USERPROFILE%\.glzr\glazewm\config.yaml`.
-2. Build the focus helper, which Alt+D/C/X use to jump to an app's window if it's open or launch it if not:
+2. Build the helpers. `glaze-focus` jumps to an app's window if it's open or launches it if not; `glaze-place` opens windows on given workspaces at startup:
 
    ```
    gcc -O2 -municode -mwindows -static -o bin\glaze-focus.exe bin\glaze-focus.c
+   gcc -O2 -municode -mwindows -static -o bin\glaze-place.exe bin\glaze-place.c
    ```
 
 3. Change the paths in `config.yaml` (`C:\Users\Cheny\...`) to your own user folder.
