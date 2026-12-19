@@ -165,6 +165,11 @@ window_rules:
     match:
       - window_process: { equals: 'arke' }
 
+  # Riot Client: always open fullscreen instead of tiled
+  - commands: ['set-fullscreen']
+    match:
+      - window_process: { equals: 'Riot Client' }
+
   - commands: ['ignore']
     match:
       # Ignores any Zebar windows.
@@ -219,13 +224,13 @@ keybindings:
 
   # Move focused window in a given direction.
   - commands: ['move --direction left']
-    bindings: ['alt+shift+h', 'alt+shift+left']
+    bindings: ['ctrl+shift+h', 'ctrl+shift+left']
   - commands: ['move --direction right']
-    bindings: ['alt+shift+l', 'alt+shift+right']
+    bindings: ['ctrl+shift+l', 'ctrl+shift+right']
   - commands: ['move --direction up']
-    bindings: ['alt+shift+k', 'alt+shift+up']
+    bindings: ['ctrl+shift+k', 'ctrl+shift+up']
   - commands: ['move --direction down']
-    bindings: ['alt+shift+j', 'alt+shift+down']
+    bindings: ['ctrl+shift+j', 'ctrl+shift+down']
 
   # Resize focused window by a percentage or pixel amount.
   - commands: ['resize --width -2%']
@@ -243,15 +248,15 @@ keybindings:
   - commands: ['wm-enable-binding-mode --name resize']
     bindings: ['alt+r']
 
-  # Disables window management and all other keybindings until alt+shift+p
+  # Disables window management and all other keybindings until ctrl+shift+p
   # is pressed again.
   - commands: ['wm-toggle-pause']
-    bindings: ['alt+shift+p']
+    bindings: ['ctrl+shift+p']
 
   # Change tiling direction. This determines where new tiling windows will
   # be inserted.
   - commands: ['toggle-tiling-direction']
-    bindings: ['alt+shift+v'] # moved from alt+v (now Valorant)
+    bindings: ['ctrl+shift+v'] # moved from alt+v (now Valorant)
 
   # Change focus from tiling windows -> floating -> fullscreen.
   - commands: ['wm-cycle-focus']
@@ -259,7 +264,7 @@ keybindings:
 
   # Change the focused window to be floating.
   - commands: ['toggle-floating --centered']
-    bindings: ['alt+shift+space']
+    bindings: ['ctrl+shift+space']
 
   # Change the focused window to be tiling.
   - commands: ['toggle-tiling']
@@ -275,19 +280,19 @@ keybindings:
 
   # Close focused window.
   - commands: ['close']
-    bindings: ['alt+shift+q']
+    bindings: ['ctrl+shift+q']
 
   # Kill GlazeWM process safely.
   - commands: ['wm-exit']
-    bindings: ['alt+shift+e']
+    bindings: ['ctrl+shift+e']
 
   # Re-evaluate configuration file.
   - commands: ['wm-reload-config']
-    bindings: ['alt+shift+r']
+    bindings: ['ctrl+shift+r']
 
   # Redraw all windows.
   - commands: ['wm-redraw']
-    bindings: ['alt+shift+w']
+    bindings: ['ctrl+shift+w']
 
   # Launch CMD terminal. Alternatively, use `shell-exec wt` or
   # `shell-exec %ProgramFiles%/Git/git-bash.exe` to start Windows
@@ -310,8 +315,8 @@ keybindings:
   # Claude (home workspace 2): go to its workspace, then focus it or launch it
   - commands: ['focus --workspace 2', 'shell-exec C:\Users\Cheny\.glzr\glazewm\bin\glaze-focus.exe claude explorer.exe shell:AppsFolder\Claude_pzs8sxrjxfjjc!Claude']
     bindings: ['alt+c']
-  # Valorant: Riot's own shortcut (no spaces in its path; Riot keeps it pointed at the client)
-  - commands: ['shell-exec explorer.exe C:\Users\Public\Desktop\VALORANT.lnk']
+  # Riot Client: switch to it if it's open, otherwise start it (8.3 path and Riot_Client: GlazeWM can't take spaces)
+  - commands: ['shell-exec C:\Users\Cheny\.glzr\glazewm\bin\glaze-focus.exe Riot_Client C:\RIOTGA~1\VALORANT\RIOTCL~1\RIOTCL~2.EXE']
     bindings: ['alt+v']
   # Neovide (short 8.3 path: GlazeWM can't run paths containing spaces)
   - commands: ['shell-exec C:\PROGRA~1\Neovide\neovide.exe']
@@ -350,30 +355,31 @@ keybindings:
   # Move the focused window's parent workspace to a monitor in a given
   # direction.
   - commands: ['move-workspace --direction left']
-    bindings: ['alt+shift+a']
+    bindings: ['ctrl+shift+a']
   - commands: ['move-workspace --direction right']
-    bindings: ['alt+shift+f']
+    bindings: ['ctrl+shift+f']
   - commands: ['move-workspace --direction up']
-    bindings: ['alt+shift+d']
+    bindings: ['ctrl+shift+d']
   - commands: ['move-workspace --direction down']
-    bindings: ['alt+shift+s']
+    bindings: ['ctrl+shift+s']
 
-  # Move focused window to a workspace defined in `workspaces` config.
+  # Move focused window to a workspace: Ctrl+Alt + number row or numpad (no Shift:
+  # with Num Lock on, Windows turns Shift+numpad into End/arrows/PgDn before GlazeWM sees it)
   - commands: ['move --workspace 1', 'focus --workspace 1']
-    bindings: ['alt+shift+1', 'ctrl+alt+numpad1']
+    bindings: ['ctrl+alt+1', 'ctrl+alt+numpad1']
   - commands: ['move --workspace 2', 'focus --workspace 2']
-    bindings: ['alt+shift+2', 'ctrl+alt+numpad2']
+    bindings: ['ctrl+alt+2', 'ctrl+alt+numpad2']
   - commands: ['move --workspace 3', 'focus --workspace 3']
-    bindings: ['alt+shift+3', 'ctrl+alt+numpad3']
+    bindings: ['ctrl+alt+3', 'ctrl+alt+numpad3']
   - commands: ['move --workspace 4', 'focus --workspace 4']
-    bindings: ['alt+shift+4', 'ctrl+alt+numpad4']
+    bindings: ['ctrl+alt+4', 'ctrl+alt+numpad4']
   - commands: ['move --workspace 5', 'focus --workspace 5']
-    bindings: ['alt+shift+5', 'ctrl+alt+numpad5']
+    bindings: ['ctrl+alt+5', 'ctrl+alt+numpad5']
   - commands: ['move --workspace 6', 'focus --workspace 6']
-    bindings: ['alt+shift+6', 'ctrl+alt+numpad6']
+    bindings: ['ctrl+alt+6', 'ctrl+alt+numpad6']
   - commands: ['move --workspace 7', 'focus --workspace 7']
-    bindings: ['alt+shift+7', 'ctrl+alt+numpad7']
+    bindings: ['ctrl+alt+7', 'ctrl+alt+numpad7']
   - commands: ['move --workspace 8', 'focus --workspace 8']
-    bindings: ['alt+shift+8', 'ctrl+alt+numpad8']
+    bindings: ['ctrl+alt+8', 'ctrl+alt+numpad8']
   - commands: ['move --workspace 9', 'focus --workspace 9']
-    bindings: ['alt+shift+9', 'ctrl+alt+numpad9']
+    bindings: ['ctrl+alt+9', 'ctrl+alt+numpad9']

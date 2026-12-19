@@ -15,12 +15,13 @@ My [GlazeWM](https://github.com/glzr-io/glazewm) setup for Windows with three mo
 | Alt+Z | Zen | 4 |
 | Alt+A | Arke (new window each time) | 7 |
 | Alt+N | Neovide | current |
-| Alt+V | Valorant | current |
+| Alt+V | Riot Client (fullscreen) | current |
 
 ## Other keys
 
 - Alt+1–9 or Alt+numpad 1–9: go to a workspace.
-- Alt+Shift+1–9 or Ctrl+Alt+numpad 1–9: move the focused window to a workspace.
+- Ctrl+Alt+1–9 or Ctrl+Alt+numpad 1–9: move the focused window to a workspace.
+- Other window commands use Ctrl+Shift (e.g. Ctrl+Shift+Q close, Ctrl+Shift+H/J/K/L move).
 - Everything else uses GlazeWM's default keybindings.
 
 ## Install

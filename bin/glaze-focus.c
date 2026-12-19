@@ -158,6 +158,8 @@ int WINAPI wWinMain(HINSTANCE a, HINSTANCE b, PWSTR c, int d) {
     rest = take_arg(rest, wproc, 256);
     if (!wproc[0]) return 2;
     WideCharToMultiByte(CP_UTF8, 0, wproc, -1, want_proc, sizeof want_proc, NULL, NULL);
+    /* GlazeWM can't pass quoted arguments, so '_' stands for a space ("Riot_Client"). */
+    for (char *p = want_proc; *p; p++) if (*p == '_') *p = ' ';
 
     if (find_window()) { focus_found(); return 0; }
     if (!*rest) return 1;
