@@ -6,3 +6,4 @@
 !bin/
 !bin/glaze-focus.c
 !bin/glaze-place.c
+!install-autostart.ps1

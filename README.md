@@ -36,5 +36,10 @@ My [GlazeWM](https://github.com/glzr-io/glazewm) setup for Windows with three mo
    ```
 
 3. Change the paths in `config.yaml` (`C:\Users\Cheny\...`) to your own user folder.
+4. Start GlazeWM at sign-in. This registers a scheduled task, which starts right away instead of waiting behind the Startup folder:
+
+   ```
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\install-autostart.ps1
+   ```
 
 GlazeWM can't run program paths that contain spaces, so the config uses 8.3 short paths such as `C:\PROGRA~1\...` or Start-menu app IDs (`explorer.exe shell:AppsFolder\...`).
