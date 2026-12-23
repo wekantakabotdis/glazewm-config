@@ -10,8 +10,8 @@ My [GlazeWM](https://github.com/glzr-io/glazewm) setup for Windows with three mo
 | Key | App | Workspace |
 |---|---|---|
 | Alt+D | Discord Phoenix | 1 |
-| Alt+Z | Zen (one window on 2, one on 4 at startup) | 2, 4 |
-| Alt+A | Arke (new window each time) | 3 |
+| Alt+Z | Zen (new window each time; one on 2 and one on 4 at startup) | current |
+| Alt+A | Arke (new window each time; one on 3 at startup) | current |
 | — | Edge | 7 |
 | Alt+C | Claude | 8 |
 | Alt+X | ChatGPT (Codex) | 9 |
