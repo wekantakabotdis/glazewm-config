@@ -20,6 +20,9 @@ My [GlazeWM](https://github.com/glzr-io/glazewm) setup for Windows with three mo
 
 ## Other keys
 
+- Zen, Arke and Neovide windows fill the workspace, stacked on top of each other. Alt+T tiles one, for a side-by-side view.
+- Alt+Q: bring the next window on this workspace to the front, including minimized ones.
+- Alt+H or Alt+M: minimize the focused window. Use Alt+Left to focus left.
 - Alt+1–9 or Alt+numpad 1–9: go to a workspace.
 - Ctrl+Alt+1–9 or Ctrl+Alt+numpad 1–9: move the focused window to a workspace.
 - Other window commands use Ctrl+Shift (e.g. Ctrl+Shift+Q close, Ctrl+Shift+H/J/K/L move).
@@ -28,11 +31,12 @@ My [GlazeWM](https://github.com/glzr-io/glazewm) setup for Windows with three mo
 ## Install
 
 1. Copy `config.yaml` to `%USERPROFILE%\.glzr\glazewm\config.yaml`.
-2. Build the helpers. `glaze-focus` jumps to an app's window if it's open or launches it if not; `glaze-place` opens windows on given workspaces at startup:
+2. Build the helpers. `glaze-focus` jumps to an app's window if it's open or launches it if not; `glaze-place` opens windows on given workspaces at startup; `glaze-next` swaps between the windows on a workspace:
 
    ```
    gcc -O2 -municode -mwindows -static -o bin\glaze-focus.exe bin\glaze-focus.c
    gcc -O2 -municode -mwindows -static -o bin\glaze-place.exe bin\glaze-place.c
+   gcc -O2 -municode -mwindows -static -o bin\glaze-next.exe bin\glaze-next.c
    ```
 
 3. Change the paths in `config.yaml` (`C:\Users\Cheny\...`) to your own user folder.

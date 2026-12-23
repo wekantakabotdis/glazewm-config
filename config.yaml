@@ -164,6 +164,15 @@ window_rules:
     match:
       - window_process: { equals: 'msedge' }
 
+  # Zen, Arke and Neovide fill the workspace, stacked on top of each other instead of split (alt+t to tile one)
+  - commands: ['set-fullscreen --maximized']
+    match:
+      - window_process: { equals: 'zen' }
+        window_class: { equals: 'MozillaWindowClass' }
+      - window_process: { equals: 'arke' }
+        window_class: { equals: 'ArkeWindow' }
+      - window_process: { equals: 'neovide' }
+
   # Riot Client: always open fullscreen instead of tiled
   - commands: ['set-fullscreen']
     match:
@@ -211,9 +220,9 @@ binding_modes:
         bindings: ['escape', 'enter']
 
 keybindings:
-  # Shift focus in a given direction.
+  # Shift focus in a given direction (alt+h is minimize, so left is only alt+left).
   - commands: ['focus --direction left']
-    bindings: ['alt+h', 'alt+left']
+    bindings: ['alt+left']
   - commands: ['focus --direction right']
     bindings: ['alt+l', 'alt+right']
   - commands: ['focus --direction up']
@@ -275,7 +284,11 @@ keybindings:
 
   # Minimize focused window.
   - commands: ['toggle-minimized']
-    bindings: ['alt+m']
+    bindings: ['alt+h', 'alt+m']
+
+  # Bring the next window on this workspace to the front, including minimized ones.
+  - commands: ['shell-exec C:\Users\Cheny\.glzr\glazewm\bin\glaze-next.exe']
+    bindings: ['alt+q']
 
   # Close focused window.
   - commands: ['close']
@@ -303,10 +316,11 @@ keybindings:
   # Discord Phoenix (home workspace 1): go to its workspace, then focus it or launch it
   - commands: ['focus --workspace 1', 'shell-exec C:\Users\Cheny\.glzr\glazewm\bin\glaze-focus.exe Discord explorer.exe shell:AppsFolder\com.discord.libdiscord']
     bindings: ['alt+d']
-  # Zen: always open a new window in the current workspace
+  # Zen, Arke and Neovide: open a new window in the current workspace. A window rule makes it fill the
+  # workspace on top of the others (alt+q swaps between them)
   - commands: ['shell-exec explorer.exe shell:AppsFolder\F0DC299D809B9700']
     bindings: ['alt+z']
-  # Arke: always open a new window in the current workspace (short 8.3 path: GlazeWM can't run paths with spaces)
+  # Short 8.3 paths: GlazeWM can't run paths with spaces
   - commands: ['shell-exec C:\PROGRA~1\Arke\arke.exe --new-window']
     bindings: ['alt+a']
   # ChatGPT (home workspace 9): go to its workspace, then focus it or launch it
@@ -318,7 +332,7 @@ keybindings:
   # Riot Client: switch to it if it's open, otherwise start it (8.3 path and Riot_Client: GlazeWM can't take spaces)
   - commands: ['shell-exec C:\Users\Cheny\.glzr\glazewm\bin\glaze-focus.exe Riot_Client C:\RIOTGA~1\VALORANT\RIOTCL~1\RIOTCL~2.EXE']
     bindings: ['alt+v']
-  # Neovide (short 8.3 path: GlazeWM can't run paths containing spaces)
+  # Neovide (fills the workspace, like Zen and Arke above)
   - commands: ['shell-exec C:\PROGRA~1\Neovide\neovide.exe']
     bindings: ['alt+n']
 
